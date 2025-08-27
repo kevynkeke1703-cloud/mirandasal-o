@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salão Miranda - Seu Espaço para Eventos</title>
+    <!-- Inclui a biblioteca de ícones Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <!-- Inclui o Tailwind CSS para estilização rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração de fontes e cores do Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary-light': '#FCD34D',
+              'primary-dark': '#C97424',
+              'secondary-color': '#EF4444',
+              'text-color': '#4B5563',
+              'bg-color': '#F3F4F6'
+            },
+            fontFamily: {
+                inter: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Efeito de hover na galeria */
+        .gallery-item:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: scale(1.025);
+        }
+    </style>
+</head>
+<body class="bg-bg-color font-inter text-text-color">
+
+    <!-- Seção de Cabeçalho e Navegação -->
+    <header class="bg-primary-dark text-white shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold font-inter">Salão Miranda</a>
+            <div class="hidden md:flex space-x-8 text-lg">
+                <a href="#sobre" class="hover:text-primary-light transition-colors duration-300">Sobre</a>
+                <a href="#galeria" class="hover:text-primary-light transition-colors duration-300">Galeria</a>
+                <a href="#contato" class="hover:text-primary-light transition-colors duration-300">Contato</a>
+            </div>
+            <!-- Menu hamburguer para dispositivos móveis -->
+            <button id="mobile-menu-button" class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        <!-- Menu mobile oculto -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary-dark text-white text-center">
+            <a href="#sobre" class="block py-4 hover:bg-primary-dark/80 transition-colors duration-300">Sobre</a>
+            <a href="#galeria" class="block py-4 hover:bg-primary-dark/80 transition-colors duration-300">Galeria</a>
+            <a href="#contato" class="block py-4 hover:bg-primary-dark/80 transition-colors duration-300">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção Principal (Hero) -->
+        <section id="hero" class="relative h-screen flex items-center justify-center text-center text-white">
+            <!-- Imagem principal de fundo (link de imagem pública de um salão de festas) -->
+            <img src="https://images.unsplash.com/photo-1596495578065-648d0df545b7?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080" onerror="this.src='https://placehold.co/1920x1080/C97424/F3F4F6?text=Foto+principal+do+salão';" alt="Imagem principal do salão de festas decorado" class="absolute inset-0 w-full h-full object-cover brightness-50 z-0">
+            <div class="relative z-10 px-6 py-12 rounded-lg backdrop-blur-sm bg-primary-dark/50">
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 animate-fadeInUp">Realize sua Festa no Salão Miranda</h1>
+                <p class="text-lg md:text-xl font-medium mb-8">O local perfeito para casamentos, aniversários e eventos corporativos.</p>
+                <a href="#contato" class="bg-secondary-color text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-secondary-color/80 transition-transform transform hover:scale-105 duration-300 ease-in-out">
+                    Agendar Visita
+                </a>
+            </div>
+        </section>
+
+        <!-- Seção Sobre o Salão -->
+        <section id="sobre" class="container mx-auto py-16 px-6 md:px-12 lg:px-24">
+            <h2 class="text-4xl font-bold text-center text-primary-dark mb-4">Um Lugar Mágico para Seus Momentos</h2>
+            <p class="text-xl text-center text-text-color mb-12 max-w-3xl mx-auto">
+                O Salão Miranda foi projetado para ser o cenário de celebrações inesquecíveis. Com uma infraestrutura completa e uma equipe dedicada, garantimos que cada detalhe da sua festa seja perfeito.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card de Recurso 1: Ambiente Elegante -->
+                <div class="bg-white p-8 rounded-lg shadow-xl text-center transition-transform transform hover:scale-105 duration-300">
+                    <div class="text-5xl text-secondary-color mb-4"><i class="fas fa-gem"></i></div>
+                    <h3 class="text-2xl font-bold mb-2">Ambiente Elegante</h3>
+                    <p>Decoração sofisticada e adaptável a diversos temas de festa.</p>
+                </div>
+                <!-- Card de Recurso 2: Área Gourmet com Churrasqueira -->
+                <div class="bg-white p-8 rounded-lg shadow-xl text-center transition-transform transform hover:scale-105 duration-300">
+                    <div class="text-5xl text-secondary-color mb-4"><i class="fas fa-hamburger"></i></div>
+                    <h3 class="text-2xl font-bold mb-2">Área Gourmet</h3>
+                    <p>Espaço completo com churrasqueira para preparar os melhores pratos.</p>
+                </div>
+                <!-- Card de Recurso 3: Piscina -->
+                <div class="bg-white p-8 rounded-lg shadow-xl text-center transition-transform transform hover:scale-105 duration-300">
+                    <div class="text-5xl text-secondary-color mb-4"><i class="fas fa-swimming-pool"></i></div>
+                    <h3 class="text-2xl font-bold mb-2">Piscina</h3>
+                    <p>Piscina limpa e segura para a diversão de todos os seus convidados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Galeria de Fotos -->
+        <section id="galeria" class="bg-bg-color py-16 px-6 md:px-12 lg:px-24">
+            <h2 class="text-4xl font-bold text-center text-primary-dark mb-12">Galeria do Salão Miranda</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Imagem 1: Salão Interno -->
+                <img src="https://images.unsplash.com/photo-1621217688582-89599b828a2a?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=600&h=400" onerror="this.src='https://placehold.co/600x400/C97424/F3F4F6?text=Salão+Decorado';" alt="Salão interno do Salão Miranda decorado para festa" class="w-full h-auto rounded-lg shadow-lg transition-transform transform hover:scale-105 duration-300 cursor-pointer gallery-item">
+                <!-- Imagem 2: Piscina -->
+                <img src="https://images.unsplash.com/photo-1549467776-be1172a5a019?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=600&h=400" onerror="this.src='https://placehold.co/600x400/C97424/F3F4F6?text=Piscina+e+Churrasqueira';" alt="Piscina com área gourmet e churrasqueira" class="w-full h-auto rounded-lg shadow-lg transition-transform transform hover:scale-105 duration-300 cursor-pointer gallery-item">
+                <!-- Imagem 3: Churrasqueira -->
+                <img src="https://images.unsplash.com/photo-1546736411-ae970f807e7b?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=600&h=400" onerror="this.src='https://placehold.co/600x400/C97424/F3F4F6?text=Área+da+Churrasqueira';" alt="Detalhe da churrasqueira e área gourmet" class="w-full h-auto rounded-lg shadow-lg transition-transform transform hover:scale-105 duration-300 cursor-pointer gallery-item">
+                <!-- Imagem 4: Piscina em outro ângulo -->
+                <img src="https://images.unsplash.com/photo-1574696010041-3b7c9360f08e?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=600&h=400" onerror="this.src='https://placehold.co/600x400/C97424/F3F4F6?text=Área+da+Piscina';" alt="Outro ângulo da piscina" class="w-full h-auto rounded-lg shadow-lg transition-transform transform hover:scale-105 duration-300 cursor-pointer gallery-item">
+                <!-- Imagem 5: Salão Vazio -->
+                <img src="https://images.unsplash.com/photo-1520697968538-4e840a3e0f47?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=600&h=400" onerror="this.src='https://placehold.co/600x400/C97424/F3F4F6?text=Piscina+e+Área+Externa';" alt="Piscina e área externa do salão" class="w-full h-auto rounded-lg shadow-lg transition-transform transform hover:scale-105 duration-300 cursor-pointer gallery-item">
+                <!-- Imagem 6: Interior do Salão Vazio -->
+                <img src="https://images.unsplash.com/photo-1621217688582-89599b828a2a?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=600&h=400" onerror="this.src='https://placehold.co/600x400/C97424/F3F4F6?text=Interior+do+Salão';" alt="Interior do salão com mesas e cadeiras" class="w-full h-auto rounded-lg shadow-lg transition-transform transform hover:scale-105 duration-300 cursor-pointer gallery-item">
+            </div>
+        </section>
+
+        <!-- Seção de Contato -->
+        <section id="contato" class="container mx-auto py-16 px-6 md:px-12 lg:px-24 text-center">
+            <h2 class="text-4xl font-bold text-primary-dark mb-4">Entre em Contato</h2>
+            <p class="text-xl text-text-color mb-8 max-w-2xl mx-auto">
+                Clique no botão abaixo para conversar conosco diretamente no WhatsApp e agendar sua visita!
+            </p>
+            <a href="https://wa.me/5511978564885?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento%20e%20agendar%20uma%20visita%20ao%20Salão%20Miranda." class="inline-block bg-green-500 text-white font-bold py-4 px-10 rounded-full shadow-lg hover:bg-green-600 transition-transform transform hover:scale-105 duration-300 ease-in-out">
+                <i class="fab fa-whatsapp mr-2"></i> Agendar pelo WhatsApp
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-primary-dark text-white py-8 text-center">
+        <div class="container mx-auto px-6">
+            <p>&copy; 2025 Salão Miranda. Todos os direitos reservados.</p>
+            <div class="mt-4 flex justify-center space-x-6 text-2xl">
+                <a href="#" class="hover:text-primary-light transition-colors duration-300"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-primary-light transition-colors duration-300"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-primary-light transition-colors duration-300"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica de menu móvel
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
